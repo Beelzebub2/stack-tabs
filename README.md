@@ -5,9 +5,11 @@ the BraveModworks SDK. The unsigned preview requests a 32 px tab height and a
 2 px gap through the exclusive tab-strip slot. The SDK mock returns to its
 stock layout when the preview is disabled.
 
-The SDK mock exercises the package lifecycle. The separate synthetic row-policy
-tests demonstrate which tabs would move to the second row when the active group
-changes. A live browser host must grant and implement `ui.layout.rows`. Stock
+The package's ordered SDK row policy lives in `mod/layout.json`. It assigns
+eligible active-group members to row one, keeps fixed items on the primary
+row, and restores stock when no complete placement fits. The SDK mock
+exercises the package lifecycle; the separate broker fixture evaluates the
+actual unsigned package against synthetic native observations. A live browser host must grant and implement `ui.layout.rows`. Stock
 Brave offers no supported way to apply the layout to its tab strip, so the
 listing claims no tested Brave builds.
 
@@ -17,7 +19,7 @@ listing claims no tested Brave builds.
 | --- | --- |
 | `listing.json` | Author credits, description, license links and compatibility claims for review. See the [listing guide](docs/mod-listing.md). |
 | `mod/` | Strict SDK package containing the manifest, fixed layout, README and MIT license. |
-| `tests/` | SDK mock lifecycle fixture and offline regression tests, including synthetic row policy. |
+| `tests/` | SDK mock lifecycle and packaged-policy regression tests. |
 | `sdk.lock.json` and `schemas/` | Pinned SDK source and schema checksums. |
 | `tools/` | Template validation, testing and unsigned packaging tools. |
 
@@ -40,6 +42,10 @@ python -B tools/mod.py test
 python -B tools/mod.py pack --output dist/stack-tabs-preview.bmsdev
 bms verify dist/stack-tabs-preview.bmsdev
 ```
+
+Set `BMS_SDK` and `BMS_ROW_FIXTURE` to the trusted pinned SDK executable
+and development broker fixture to run the packaged row-policy integration
+test. The fixture uses synthetic native observations only.
 
 Packing produces an unsigned developer bundle and a separate listing metadata
 sidecar. The browser never starts during these checks. The bundle is for offline

@@ -1,11 +1,11 @@
 # Stack Tabs SDK Reference
 
-This is a small declarative reference package for the offline SDK mock. It requests a 32 px tab height and 2 px tab gap through the exclusive `tab-strip` slot, with `ui.layout.tabs` and the experimental `ui.layout.rows` capability declaration. The mock restores the stock 40 px / 4 px layout when disabled.
+This unsigned developer package declares a compact tab-strip layout and
+a version 1 row policy. The first matching rule moves eligible members of
+the active group to row one when at least two members are visible. Headers,
+fixed items and unmatched tabs stay on row zero.
 
-The package contains only `manifest.json`, the fixed `layout.json` payload,
-this README, and the MIT license. The repository's separate synthetic author
-policy test demonstrates row-1 assignment for eligible active-group members,
-recomputation after a group switch, and stock behavior when the capability is
-disabled or unavailable.
-
-The package is an unsigned, test-only SDK preview. `ui.layout.rows` requests a synthetic row capability and requires explicit support from a live host; stock Brave does not provide that capability, so no Brave build compatibility is claimed. The package does not launch or modify a browser and has no native, injection, launcher, network, or persistent-data behavior.
+Both `ui.layout.tabs` and `ui.layout.rows` are declared; host grants and
+native compatibility are separate. The policy is included in `layout.json`,
+not executable mod code. It can be tested with a synthetic broker target.
+No tested Brave build, native activation or signed installation is claimed.

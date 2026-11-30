@@ -59,7 +59,7 @@ class PreflightTests(unittest.TestCase):
 
     def test_tab_settings_versions(self):
         self.change("mod/manifest.json", lambda data: data.update(
-            capabilities=["ui.layout.tabs", "settings.local"], settingsSchema="settings.schema.json"))
+            capabilities=["ui.layout.tabs", "ui.layout.rows", "settings.local"], settingsSchema="settings.schema.json"))
         for schema in ({"schemaVersion": 1, "fields": [
             {"type": "boolean", "id": "compact", "default": True}]},
             {"schemaVersion": 2, "groups": [{"label": "Appearance", "fields": [

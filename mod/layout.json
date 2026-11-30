@@ -1,4 +1,14 @@
 {
   "tabHeightPx": 32,
-  "tabGapPx": 2
+  "tabGapPx": 2,
+  "rowPolicy": {
+    "version": 1,
+    "rules": [
+      {
+        "group": "activeGroup",
+        "minMembers": 2,
+        "row": 1
+      }
+    ]
+  }
 }

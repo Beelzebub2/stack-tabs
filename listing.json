@@ -8,7 +8,7 @@
     }
   ],
   "summary": "Declarative stacked-tab layout reference for the offline SDK mock.",
-  "description": "Requests a compact tab strip through the declarative SDK and opts into the experimental synthetic row capability. Disabling the mod restores the mock host's stock layout. This unsigned preview does not claim compatibility with any Brave build; stock Brave does not provide the required live host capability.",
+  "description": "Declares a compact tab strip and an author-defined row policy for eligible active groups. The development broker fixture evaluates the exact package against synthetic native observations; disabling the mod restores stock in that fixture. This unsigned preview does not claim compatibility with any Brave build; stock Brave does not provide the required live host capability.",
   "category": "tabs",
   "tags": [
     "tabs",
