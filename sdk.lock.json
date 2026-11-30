@@ -1,22 +1,22 @@
 {
-  "sdkVersion": "0.1.0",
-  "sourceCommit": "5d9e356e8f92e3fe4a1dab61825cb246d56742c5",
-  "schemaVersion": 1,
-  "contract": "offline-declarative",
-  "packageFormat": "BMSDEV01",
-  "packageFormats": [
-    "BMSDEV01",
-    "BMSDEV02"
-  ],
-  "sourceRepository": "BraveModworks/sdk",
-  "schemaSha256": {
-    "LICENSE": "e47a05028265678f1b0a7872e79c6fc0aa698de312585185f74f1464630f32ad",
-    "file-chooser.schema.json": "a8b2e6b15b48ee210094fdee21e546f3b44dec4c458c4494b3a13c3b6f6c3ce2",
-    "layout.schema.json": "c1aa761c2b9abbe0f56b2731a7b8946db68c4ced58ab14542a5e625c8597487f",
-    "manifest.schema.json": "3beb54b2a1e2a0f9921ef361aa623909568378611e36ffd7b717c34397b42c4d",
-    "mock-fixture.schema.json": "e1192ac1362d1319bbe8c6f5355b37ef09e4ea00b2ddb26eefc27cbae7ad6907",
-    "mod-listing.schema.json": "ad2c86a0a1ffcdeb4f8c2609bb10281490101b78d7658aaa64d16267cf79dee8",
-    "mod-preview-metadata.schema.json": "77aa105ebcb370ad936a2a86d7846a3197a6db841e28d1f33f865c7e39034413",
-    "settings.schema.json": "d218e15c22993b0977d492bb9f3e49929c113b7691b0b770b3de2c942a102627"
-  }
+    "sdkVersion":  "0.1.0",
+    "sourceCommit":  "eb1fa7bc1c5e879eef8377c74d2459f48648723a",
+    "schemaVersion":  1,
+    "contract":  "offline-declarative",
+    "packageFormat":  "BMSDEV01",
+    "packageFormats":  [
+                           "BMSDEV01",
+                           "BMSDEV02"
+                       ],
+    "sourceRepository":  "BraveModworks/sdk",
+    "schemaSha256":  {
+                         "LICENSE":  "e47a05028265678f1b0a7872e79c6fc0aa698de312585185f74f1464630f32ad",
+                         "file-chooser.schema.json":  "a8b2e6b15b48ee210094fdee21e546f3b44dec4c458c4494b3a13c3b6f6c3ce2",
+                         "layout.schema.json":  "6cf58354c601e6aab28e484f6625edb99ff0c8c8ca21f0d9bbc5a6198cf9ae61",
+                         "manifest.schema.json":  "3beb54b2a1e2a0f9921ef361aa623909568378611e36ffd7b717c34397b42c4d",
+                         "mock-fixture.schema.json":  "e1192ac1362d1319bbe8c6f5355b37ef09e4ea00b2ddb26eefc27cbae7ad6907",
+                         "mod-listing.schema.json":  "ad2c86a0a1ffcdeb4f8c2609bb10281490101b78d7658aaa64d16267cf79dee8",
+                         "mod-preview-metadata.schema.json":  "77aa105ebcb370ad936a2a86d7846a3197a6db841e28d1f33f865c7e39034413",
+                         "settings.schema.json":  "d218e15c22993b0977d492bb9f3e49929c113b7691b0b770b3de2c942a102627"
+                     }
 }

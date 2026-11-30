@@ -203,7 +203,9 @@ def check(root=ROOT):
     payload = manifest["entry"]["path"]
     if payload not in PAYLOADS or payload not in entries:
         raise ValueError("Manifest entry and payload file must match")
-    schema_check(root, entries[payload], payload.removesuffix(".json") + ".schema.json")
+    policy = schema_check(root, entries[payload], payload.removesuffix(".json") + ".schema.json")
+    if payload == "layout.json" and "rowPolicy" in policy and "ui.layout.rows" not in manifest["capabilities"]:
+        raise ValueError("rowPolicy requires ui.layout.rows")
     has_settings = "settingsSchema" in manifest
     if has_settings != ("settings.schema.json" in entries):
         raise ValueError("Settings declaration and file must agree")
