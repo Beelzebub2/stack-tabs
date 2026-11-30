@@ -36,7 +36,8 @@ class StackTabsPolicyTests(unittest.TestCase):
         self.assertEqual(layout["tabGroupPolicy"], {
             "version": 1,
             "drag": {"dwellMs": 250, "reorderMembers": True, "unstackToPrimary": True,
-                     "dissolveUnnamedSingleton": True},
+                     "dissolveUnnamedSingleton": True, "holdOtherTabs": True,
+                     "animateMemberReorder": True},
             "collapseInactive": True, "restoreLastActive": True, "ungroup": True,
             "appearance": {"memberCount": True, "representative": True},
         })

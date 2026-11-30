@@ -13,7 +13,8 @@ actual unsigned package against synthetic native observations.
 
 The same package declares `ui.tab-groups` for drag-to-stack, reorder and
 transfer, unstacking, collapse, last-active selection, and representative
-badges. A compatible browser host must grant and implement both capabilities.
+badges. The same policy holds other tabs stationary during drag and animates
+member reorder on release when system motion permits. A compatible browser host must grant and implement both capabilities.
 Live feature and stock restoration qualification is pending, so the listing
 claims no tested Brave builds.
 

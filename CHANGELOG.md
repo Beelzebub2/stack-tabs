@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep peer tabs stationary during drag and animate member reorder on release.
+
 - Declare the SDK tab group policy for grouping, drag, collapse, and appearance.
 
 - Package the active-group row selection as a validated SDK row policy instead of test-only behavior.

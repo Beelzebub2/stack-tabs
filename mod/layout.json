@@ -17,7 +17,9 @@
       "dwellMs": 250,
       "reorderMembers": true,
       "unstackToPrimary": true,
-      "dissolveUnnamedSingleton": true
+      "dissolveUnnamedSingleton": true,
+      "holdOtherTabs": true,
+      "animateMemberReorder": true
     },
     "collapseInactive": true,
     "restoreLastActive": true,
