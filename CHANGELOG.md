@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- Initial SDK 0.1 declarative mod starter, synthetic lifecycle fixture, structural checks and verified unsigned developer bundle workflow.
-- Versioned author listing metadata, reference validation, submission completeness and unsigned preview metadata export.
-- Offline host-owned file chooser policy authoring and BMSDEV02 developer bundles; catalog submission remains disabled for this format in the template.
-- Documented the pinned template's scope and linked the newer SDK development reference.
-- Repinned the SDK and synchronized the schemas and authoring checks for grouped v2 settings on tab layouts and offline file chooser policies.
+- Added a declarative Stack Tabs reference with exclusive `tab-strip` layout, `ui.layout.tabs`, and experimental `ui.layout.rows` capability metadata.
+- Documented that the row declaration is synthetic/offline-only and requires a live host capability unavailable in stock Brave.
+- Retained the pinned SDK 0.1 schemas, mock lifecycle fixture, structural checks, and unsigned preview workflow from the official template.

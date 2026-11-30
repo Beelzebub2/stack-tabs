@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "org.example.starter-tabs",
-  "name": "Starter Tabs",
+  "id": "org.bravemodworks.stack-tabs",
+  "name": "Stack Tabs SDK Reference",
   "version": "0.1.0",
   "sdk": ">=0.1.0 <0.2.0",
   "entry": {
@@ -9,7 +9,8 @@
     "path": "layout.json"
   },
   "capabilities": [
-    "ui.layout.tabs"
+    "ui.layout.tabs",
+    "ui.layout.rows"
   ],
   "slots": [
     {

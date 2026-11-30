@@ -154,6 +154,10 @@ class PreflightTests(unittest.TestCase):
             check(self.root)
 
     def test_sample_submission_refused(self):
+        self.change("listing.json", lambda data: data.update(
+            repository="example/starter-tabs",
+            authors=[{"name": "Example author", "role": "author", "github": "example"}]))
+        self.change("mod/manifest.json", lambda data: data.update(id="org.example.starter-tabs"))
         with self.assertRaises(ValueError):
             check_submission(self.root)
 
@@ -189,8 +193,8 @@ class PreflightTests(unittest.TestCase):
         bundle = self.fixture_bundle()
         record = preview_metadata(self.root, bundle)
         self.assertEqual(record["kind"], "unsigned-developer-preview")
-        self.assertEqual(record["manifest"]["id"], "org.example.starter-tabs")
-        self.assertEqual(record["listing"]["authors"][0]["name"], "Example author")
+        self.assertEqual(record["manifest"]["id"], "org.bravemodworks.stack-tabs")
+        self.assertEqual(record["listing"]["authors"][0]["name"], "BraveModworks")
         self.assertEqual(record["artifact"]["sha256"], hashlib.sha256(bundle.read_bytes()).hexdigest())
         self.assertEqual(record["artifact"]["bytes"], bundle.stat().st_size)
         self.change("mod/manifest.json", lambda data: data.update(version="1.0.0"))
