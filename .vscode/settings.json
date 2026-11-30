@@ -1,0 +1,46 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/mod/manifest.json"
+      ],
+      "url": "./schemas/manifest.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/mod/layout.json"
+      ],
+      "url": "./schemas/layout.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/mod/settings.schema.json"
+      ],
+      "url": "./schemas/settings.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/tests/*.json"
+      ],
+      "url": "./schemas/mock-fixture.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/listing.json"
+      ],
+      "url": "./schemas/mod-listing.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/dist/*.metadata.json"
+      ],
+      "url": "./schemas/mod-preview-metadata.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/mod/file-chooser.json"
+      ],
+      "url": "./schemas/file-chooser.schema.json"
+    }
+  ]
+}

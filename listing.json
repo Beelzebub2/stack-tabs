@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "authors": [
+    {
+      "name": "Example author",
+      "role": "author",
+      "github": "example"
+    }
+  ],
+  "summary": "Make the tab strip more compact in the offline layout mock.",
+  "description": "Requests a 32 px tab height and a 2 px tab gap using the declarative SDK. Disabling the mod restores the mock host's stock layout. No native compatibility is claimed.",
+  "category": "tabs",
+  "tags": [
+    "tabs",
+    "layout",
+    "compact"
+  ],
+  "repository": "example/starter-tabs",
+  "documentationPath": "README.md",
+  "changelogPath": "CHANGELOG.md",
+  "compatibility": {
+    "platforms": [
+      "windows-x64"
+    ],
+    "testedBraveBuilds": []
+  },
+  "dataUse": "No personal information, browsing data, network access, or persistent settings are requested.",
+  "screenshots": []
+}

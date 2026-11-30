@@ -1,0 +1,5 @@
+# Schema snapshot
+
+The manifest, layout, file chooser, settings and mock fixture JSON schemas are exact structural snapshots from the SDK revision recorded in [sdk.lock.json](../sdk.lock.json). The lock records the standalone source repository, revision and SHA-256 for each schema and the upstream MIT license. Run `python -B tools/check_sdk_pin.py` to check the snapshot; update all of these together from a reviewed SDK revision. They do not replace the Rust validator. The starter tooling supports tab layouts and file chooser policies, even if the pinned manifest schema describes additional SDK payload kinds. Use the matching pinned SDK for tests; consult the [current SDK documentation](https://bravemodworks-docs.rrmtools.uk/) for other authoring contracts. Public SDK distribution remains subject to review.
+
+The mod-listing and mod-preview-metadata schemas define the separate author-facing catalog preview contract v1. They are independent of the runtime SDK snapshot and must remain synchronized with the platform catalog contract.

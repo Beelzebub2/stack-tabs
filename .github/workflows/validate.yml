@@ -1,0 +1,88 @@
+name: Mod author checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structural:
+    name: Structural checks (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ github.event.repository.private == true && vars.CI_USE_AVREA == 'true' && github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && github.ref_type != 'tag' && github.event_name != 'release' && matrix.os == 'windows-2022' && (vars.CI_WINDOWS_FALLBACK == 'blocked' && 'ci-free-capacity-unavailable' || 'avrea-windows-2025-2-vcpu') || (github.event.repository.private == true && vars.CI_USE_SENGI == 'true' && github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04') && (vars.CI_LINUX_FALLBACK == 'avrea' && 'avrea-ubuntu-24.04-2-vcpu' || vars.CI_LINUX_FALLBACK == 'blocked' && 'ci-free-capacity-unavailable' || 'sengi-basic-2-ubuntu-2404') || (matrix.os)) }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -B tools/check_sdk_pin.py
+      - run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - run: python -B tools/mod.py check
+      - run: python -B -m unittest discover -s tests -v
+
+  sdk-preview:
+    name: Authoritative SDK and unsigned preview
+    # Set only when the official SDK source is publicly accessible.
+    if: ${{ vars.BMS_SDK_REPOSITORY != '' }}
+    runs-on: ${{ github.event.repository.private == true && vars.CI_USE_SENGI == 'true' && github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (vars.CI_LINUX_FALLBACK == 'avrea' && 'avrea-ubuntu-24.04-2-vcpu' || vars.CI_LINUX_FALLBACK == 'blocked' && 'ci-free-capacity-unavailable' || 'sengi-basic-2-ubuntu-2404') || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    needs: structural
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the reviewed SDK pin
+        id: sdk-pin
+        env:
+          CONFIGURED_REPOSITORY: ${{ vars.BMS_SDK_REPOSITORY }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          sys.path.insert(0, "tools")
+          from check_sdk_pin import verify
+          lock = verify()
+          if os.environ["CONFIGURED_REPOSITORY"] != lock["sourceRepository"]:
+              raise SystemExit("Configured SDK repository does not match the reviewed pin")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("repository=" + lock["sourceRepository"], file=output)
+              print("revision=" + lock["sourceCommit"], file=output)
+          PY
+      - name: Checkout pinned SDK
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.sdk-pin.outputs.repository }}
+          ref: ${{ steps.sdk-pin.outputs.revision }}
+          path: sdk-source
+          persist-credentials: false
+      - name: Verify SDK pin and schemas
+        shell: bash
+        run: |
+          test "$(git -C sdk-source rev-parse HEAD)" = "$(python -c 'import json; print(json.load(open("sdk.lock.json"))["sourceCommit"])')"
+          for name in manifest layout settings mock-fixture file-chooser mod-listing mod-preview-metadata; do
+            cmp "schemas/$name.schema.json" "sdk-source/schemas/$name.schema.json"
+          done
+      - name: Build pinned SDK
+        working-directory: sdk-source
+        run: cargo build --locked -p bms-sdk
+      - run: python -B tools/check_sdk_pin.py
+      - run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Qualify grouped file chooser settings against the pinned SDK
+        shell: bash
+        run: BMS_SDK="$PWD/sdk-source/target/debug/bms" python -B -m unittest discover -s tests -p test_file_chooser.py -k sdk_grouped
+      - run: python -B tools/mod.py --sdk sdk-source/target/debug/bms pack --output dist/preview.bmsdev
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-developer-preview
+          path: |
+            dist/preview.bmsdev
+            dist/preview.metadata.json
+          if-no-files-found: error
+          retention-days: 14
