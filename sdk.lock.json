@@ -1,6 +1,6 @@
 {
   "sdkVersion": "0.1.0",
-  "sourceCommit": "335333b97ac64b68071f16c8cdb112fa1670bf9f",
+  "sourceCommit": "776c8872ab90bfd1e18498aae245ff5c814c5dd7",
   "schemaVersion": 1,
   "contract": "offline-declarative",
   "packageFormat": "BMSDEV01",
@@ -12,7 +12,7 @@
   "schemaSha256": {
     "LICENSE": "e47a05028265678f1b0a7872e79c6fc0aa698de312585185f74f1464630f32ad",
     "file-chooser.schema.json": "a8b2e6b15b48ee210094fdee21e546f3b44dec4c458c4494b3a13c3b6f6c3ce2",
-    "layout.schema.json": "54e18486f1c4b2872dedb35e9ebd843d66e9898515e60af43824cb0748d8dd6d",
+    "layout.schema.json": "80487d435a6fc38041028ec8df461e607c209dd05fe02688fb3e801d46ce2d89",
     "manifest.schema.json": "4d9ee0d4e1d485582c61771de03b31a3cf4f1415528bbc40bc6fbad6f63d0701",
     "mock-fixture.schema.json": "e1192ac1362d1319bbe8c6f5355b37ef09e4ea00b2ddb26eefc27cbae7ad6907",
     "mod-listing.schema.json": "ad2c86a0a1ffcdeb4f8c2609bb10281490101b78d7658aaa64d16267cf79dee8",
