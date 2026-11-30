@@ -7,8 +7,8 @@
       "github": "BraveModworks"
     }
   ],
-  "summary": "Declarative stacked-tab layout reference for the offline SDK mock.",
-  "description": "Declares a compact tab strip and an author-defined row policy for eligible active groups. The development broker fixture evaluates the exact package against synthetic native observations; disabling the mod restores stock in that fixture. This unsigned preview does not claim compatibility with any Brave build; stock Brave does not provide the required live host capability.",
+  "summary": "Declarative tab rows and tab group interactions for the SDK.",
+  "description": "Defines active-group rows, drag-to-stack and member movement, compact inactive groups, last-active-tab restoration, and representative badges. The unsigned reference requires a compatible host that grants the layout and group capabilities. Live browser qualification is pending.",
   "category": "tabs",
   "tags": [
     "tabs",

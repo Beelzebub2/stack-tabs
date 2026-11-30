@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Declare the SDK tab group policy for grouping, drag, collapse, and appearance.
+
 - Package the active-group row selection as a validated SDK row policy instead of test-only behavior.
 - Exercise the exact unsigned package through the broker development fixture; live browser qualification remains pending.
 

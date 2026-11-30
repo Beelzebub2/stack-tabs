@@ -46,6 +46,17 @@ class PreflightTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(self.root)
 
+    def test_group_policy_and_declaration_are_required_together(self):
+        cases = (("mod/manifest.json", lambda data: data["capabilities"].remove("ui.tab-groups")),
+                 ("mod/layout.json", lambda data: data.pop("tabGroupPolicy")))
+        for path, mutate in cases:
+            with self.subTest(path=path):
+                original = (self.root / path).read_bytes()
+                self.change(path, mutate)
+                with self.assertRaisesRegex(ValueError, "tabGroupPolicy and ui.tab-groups"):
+                    check(self.root)
+                (self.root / path).write_bytes(original)
+
     def test_unexpected_file(self):
         (self.root / "mod" / "unexpected.dll").write_bytes(b"synthetic")
         with self.assertRaises(ValueError):
@@ -59,7 +70,8 @@ class PreflightTests(unittest.TestCase):
 
     def test_tab_settings_versions(self):
         self.change("mod/manifest.json", lambda data: data.update(
-            capabilities=["ui.layout.tabs", "ui.layout.rows", "settings.local"], settingsSchema="settings.schema.json"))
+            capabilities=["ui.layout.tabs", "ui.layout.rows", "ui.tab-groups", "settings.local"],
+            settingsSchema="settings.schema.json"))
         for schema in ({"schemaVersion": 1, "fields": [
             {"type": "boolean", "id": "compact", "default": True}]},
             {"schemaVersion": 2, "groups": [{"label": "Appearance", "fields": [

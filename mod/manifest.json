@@ -10,7 +10,8 @@
   },
   "capabilities": [
     "ui.layout.tabs",
-    "ui.layout.rows"
+    "ui.layout.rows",
+    "ui.tab-groups"
   ],
   "slots": [
     {
