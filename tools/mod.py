@@ -206,6 +206,9 @@ def check(root=ROOT):
     policy = schema_check(root, entries[payload], payload.removesuffix(".json") + ".schema.json")
     if payload == "layout.json" and "rowPolicy" in policy and "ui.layout.rows" not in manifest["capabilities"]:
         raise ValueError("rowPolicy requires ui.layout.rows")
+    if payload == "layout.json" and (("tabGroupPolicy" in policy) !=
+                                     ("ui.tab-groups" in manifest["capabilities"])):
+        raise ValueError("tabGroupPolicy and ui.tab-groups must be declared together")
     has_settings = "settingsSchema" in manifest
     if has_settings != ("settings.schema.json" in entries):
         raise ValueError("Settings declaration and file must agree")

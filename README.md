@@ -9,9 +9,13 @@ The package's ordered SDK row policy lives in `mod/layout.json`. It assigns
 eligible active-group members to row one, keeps fixed items on the primary
 row, and restores stock when no complete placement fits. The SDK mock
 exercises the package lifecycle; the separate broker fixture evaluates the
-actual unsigned package against synthetic native observations. A live browser host must grant and implement `ui.layout.rows`. Stock
-Brave offers no supported way to apply the layout to its tab strip, so the
-listing claims no tested Brave builds.
+actual unsigned package against synthetic native observations.
+
+The same package declares `ui.tab-groups` for drag-to-stack, reorder and
+transfer, unstacking, collapse, last-active selection, and representative
+badges. A compatible browser host must grant and implement both capabilities.
+Live feature and stock restoration qualification is pending, so the listing
+claims no tested Brave builds.
 
 ## Repository structure
 

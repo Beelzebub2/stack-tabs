@@ -32,6 +32,14 @@ class StackTabsPolicyTests(unittest.TestCase):
         })
         manifest = json.loads((ROOT / "mod/manifest.json").read_text(encoding="utf-8"))
         self.assertIn("ui.layout.rows", manifest["capabilities"])
+        self.assertIn("ui.tab-groups", manifest["capabilities"])
+        self.assertEqual(layout["tabGroupPolicy"], {
+            "version": 1,
+            "drag": {"dwellMs": 250, "reorderMembers": True, "unstackToPrimary": True,
+                     "dissolveUnnamedSingleton": True},
+            "collapseInactive": True, "restoreLastActive": True, "ungroup": True,
+            "appearance": {"memberCount": True, "representative": True},
+        })
 
     @unittest.skipUnless(os.environ.get("BMS_SDK") and os.environ.get("BMS_ROW_FIXTURE"),
                          "requires trusted pinned SDK and broker development fixture")
