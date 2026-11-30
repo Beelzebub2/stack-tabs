@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "authors": [
     {
-      "name": "Example author",
+      "name": "BraveModworks",
       "role": "author",
-      "github": "example"
+      "github": "BraveModworks"
     }
   ],
-  "summary": "Make the tab strip more compact in the offline layout mock.",
-  "description": "Requests a 32 px tab height and a 2 px tab gap using the declarative SDK. Disabling the mod restores the mock host's stock layout. No native compatibility is claimed.",
+  "summary": "Declarative stacked-tab layout reference for the offline SDK mock.",
+  "description": "Requests a compact tab strip through the declarative SDK and opts into the experimental synthetic row capability. Disabling the mod restores the mock host's stock layout. This unsigned preview does not claim compatibility with any Brave build; stock Brave does not provide the required live host capability.",
   "category": "tabs",
   "tags": [
     "tabs",
     "layout",
-    "compact"
+    "stacking"
   ],
-  "repository": "example/starter-tabs",
+  "repository": "BraveModworks/stack-tabs",
   "documentationPath": "README.md",
   "changelogPath": "CHANGELOG.md",
   "compatibility": {
