@@ -206,7 +206,7 @@ class PreflightTests(unittest.TestCase):
         record = preview_metadata(self.root, bundle)
         self.assertEqual(record["kind"], "unsigned-developer-preview")
         self.assertEqual(record["manifest"]["id"], "org.bravemodworks.stack-tabs")
-        self.assertEqual(record["listing"]["authors"][0]["name"], "BraveModworks")
+        self.assertEqual(record["listing"]["authors"][0]["name"], "Beelzebub2")
         self.assertEqual(record["artifact"]["sha256"], hashlib.sha256(bundle.read_bytes()).hexdigest())
         self.assertEqual(record["artifact"]["bytes"], bundle.stat().st_size)
         self.change("mod/manifest.json", lambda data: data.update(version="1.0.0"))
