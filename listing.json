@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "authors": [
     {
-      "name": "BraveModworks",
+      "name": "Beelzebub2",
       "role": "author",
-      "github": "BraveModworks"
+      "github": "Beelzebub2"
     }
   ],
   "summary": "Declarative tab rows and tab group interactions for the SDK.",
@@ -15,7 +15,7 @@
     "layout",
     "stacking"
   ],
-  "repository": "BraveModworks/stack-tabs",
+  "repository": "Beelzebub2/stack-tabs",
   "documentationPath": "README.md",
   "changelogPath": "CHANGELOG.md",
   "compatibility": {
