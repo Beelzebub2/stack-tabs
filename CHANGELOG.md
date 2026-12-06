@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Use GitHub repository ID `github.repository.r1477317975` in package version
+  `0.1.1`; existing `0.1.0` bundles retain their old identity and are not
+  automatically upgraded or granted permissions under the new ID.
+
 - Keep peer tabs stationary during drag and animate member reorder on release.
 
 - Declare the SDK tab group policy for grouping, drag, collapse, and appearance.

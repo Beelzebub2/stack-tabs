@@ -18,6 +18,23 @@ member reorder on release when system motion permits. A compatible browser host 
 Live feature and stock restoration qualification is pending, so the listing
 claims no tested Brave builds.
 
+## Package identity and migration
+
+Starting with package version `0.1.1`, Stack Tabs uses the ID
+`github.repository.r1477317975`, derived from the immutable GitHub repository
+ID of `Beelzebub2/stack-tabs`. Repository renames do not change this ID.
+The ID alone does not establish publisher trust; a catalog review must bind
+the exact new package to independently verified release and source metadata.
+
+Existing `0.1.0` bundles retain `org.bravemodworks.stack-tabs`. The new ID is
+a separate candidate, not an in-place update or an alias of the old one.
+Disable the old preview, import the newly built bundle explicitly, and grant
+any supported preview capability again through the compatible host. Remove
+the old candidate separately if it is no longer needed. No existing bundle,
+settings, permission grants, or review decisions are migrated automatically.
+Stack Tabs requests no persistent settings. The unsigned package remains for
+development and synthetic QA; live browser qualification is still pending.
+
 ## Repository structure
 
 | Path | Purpose |

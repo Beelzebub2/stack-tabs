@@ -205,13 +205,30 @@ class PreflightTests(unittest.TestCase):
         bundle = self.fixture_bundle()
         record = preview_metadata(self.root, bundle)
         self.assertEqual(record["kind"], "unsigned-developer-preview")
-        self.assertEqual(record["manifest"]["id"], "org.bravemodworks.stack-tabs")
+        self.assertEqual(record["manifest"]["id"], "github.repository.r1477317975")
+        self.assertEqual(record["manifest"]["version"], "0.1.1")
+        self.assertEqual(record["listing"]["repository"], "Beelzebub2/stack-tabs")
         self.assertEqual(record["listing"]["authors"][0]["name"], "Beelzebub2")
         self.assertEqual(record["artifact"]["sha256"], hashlib.sha256(bundle.read_bytes()).hexdigest())
         self.assertEqual(record["artifact"]["bytes"], bundle.stat().st_size)
         self.change("mod/manifest.json", lambda data: data.update(version="1.0.0"))
         with self.assertRaises(ValueError):
             preview_metadata(self.root, bundle)
+
+    def test_legacy_bundle_cannot_be_relabelled(self):
+        manifest_path = self.root / "mod" / "manifest.json"
+        migrated_manifest = manifest_path.read_bytes()
+        self.change("mod/manifest.json", lambda data: data.update(
+            id="org.bravemodworks.stack-tabs", version="0.1.0"))
+        bundle = self.fixture_bundle()
+        original_bytes = bundle.read_bytes()
+        record = preview_metadata(self.root, bundle)
+        self.assertEqual(record["manifest"]["id"], "org.bravemodworks.stack-tabs")
+
+        manifest_path.write_bytes(migrated_manifest)
+        with self.assertRaisesRegex(ValueError, "Bundled manifest differs"):
+            preview_metadata(self.root, bundle)
+        self.assertEqual(bundle.read_bytes(), original_bytes)
 
     def test_preview_tamper_refused(self):
         bundle = self.fixture_bundle()
