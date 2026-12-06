@@ -1,6 +1,6 @@
 {
   "sdkVersion": "0.1.0",
-  "sourceCommit": "776c8872ab90bfd1e18498aae245ff5c814c5dd7",
+  "sourceCommit": "4e5726bb3857bf02ae33caed71bd51618371e5d3",
   "schemaVersion": 1,
   "contract": "offline-declarative",
   "packageFormat": "BMSDEV01",
