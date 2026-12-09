@@ -27,6 +27,7 @@
     "appearance": {
       "memberCount": true,
       "representative": true
-    }
+    },
+    "maxMembersSetting": "maxStackedTabs"
   }
 }

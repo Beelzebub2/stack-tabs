@@ -8,7 +8,7 @@
     }
   ],
   "summary": "Declarative tab rows and tab group interactions for the SDK.",
-  "description": "Defines active-group rows, drag-to-stack and member movement, compact inactive groups, last-active-tab restoration, and representative badges. The unsigned reference requires a compatible host that grants the layout and group capabilities. Live browser qualification is pending.",
+  "description": "Defines active-group rows, drag-to-stack and member movement, compact inactive groups, last-active-tab restoration, representative badges, and a configurable maximum stacked tabs limit (2-512). The unsigned reference requires a compatible host that grants the layout, group, and local settings capabilities. Live browser qualification is pending.",
   "category": "tabs",
   "tags": [
     "tabs",
@@ -24,6 +24,6 @@
     ],
     "testedBraveBuilds": []
   },
-  "dataUse": "No personal information, browsing data, network access, or persistent settings are requested.",
+  "dataUse": "Stores local mod settings (maximum tabs per stack) on this device via settings.local. No personal information, browsing data, or network access is requested.",
   "screenshots": []
 }

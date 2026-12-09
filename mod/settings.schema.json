@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "groups": [
+    {
+      "label": "Tab stacks",
+      "fields": [
+        {
+          "key": "maxStackedTabs",
+          "label": "Max stacked tabs",
+          "hint": "Maximum number of tabs allowed in a single stack (2–512). Existing larger stacks stay intact until you unstack tabs.",
+          "type": "number",
+          "min": 2,
+          "max": 512,
+          "step": 1,
+          "default": 512
+        }
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "locale": "de",
+      "groupLabels": [
+        "Tab-Stapel"
+      ],
+      "fields": [
+        {
+          "key": "maxStackedTabs",
+          "label": "Maximale gestapelte Tabs",
+          "hint": "Maximale Anzahl von Tabs in einem einzelnen Stapel (2–512). Bestehende größere Stapel bleiben erhalten, bis du Tabs entstapelst."
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "groupLabels": [
+        "Pilas de pestañas"
+      ],
+      "fields": [
+        {
+          "key": "maxStackedTabs",
+          "label": "Máximo de pestañas apiladas",
+          "hint": "Número máximo de pestañas permitidas en una sola pila (2–512). Las pilas más grandes existentes permanecen intactas hasta que desapiles pestañas."
+        }
+      ]
+    },
+    {
+      "locale": "pt-PT",
+      "groupLabels": [
+        "Pilhas de separadores"
+      ],
+      "fields": [
+        {
+          "key": "maxStackedTabs",
+          "label": "Máximo de separadores empilhados",
+          "hint": "Número máximo de separadores permitidos numa única pilha (2–512). As pilhas maiores existentes mantêm-se intactas até desempilhares separadores."
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `maxStackedTabs` grouped local setting (`settings.local`, `mod/settings.schema.json`, 2–512 tabs per stack, default 512) bound to `tabGroupPolicy.maxMembersSetting` in package version `0.1.2`.
+
 - Use GitHub repository ID `github.repository.r1477317975` in package version
   `0.1.1`; existing `0.1.0` bundles retain their old identity and are not
   automatically upgraded or granted permissions under the new ID.
