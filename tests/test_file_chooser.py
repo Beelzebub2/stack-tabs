@@ -22,6 +22,7 @@ class FileChooserTests(unittest.TestCase):
             shutil.copyfile(ROOT / name, self.root / name)
         (self.root / "tests").mkdir()
         (self.root / "mod" / "layout.json").unlink()
+        (self.root / "mod" / "settings.schema.json").unlink(missing_ok=True)
         self.write("mod/manifest.json", {
             "schemaVersion": 1, "id": "dev.example.file-chooser",
             "name": "Example chooser", "version": "0.1.0", "sdk": ">=0.1.0 <0.2.0",

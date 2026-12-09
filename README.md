@@ -32,7 +32,7 @@ Disable the old preview, import the newly built bundle explicitly, and grant
 any supported preview capability again through the compatible host. Remove
 the old candidate separately if it is no longer needed. No existing bundle,
 settings, permission grants, or review decisions are migrated automatically.
-Stack Tabs requests no persistent settings. The unsigned package remains for
+Stack Tabs declares `settings.local` with a grouped settings schema (`mod/settings.schema.json`) exposing **Max stacked tabs** (`maxStackedTabs`, 2–512, default 512) bound via `tabGroupPolicy.maxMembersSetting`. The unsigned package remains for
 development and synthetic QA; live browser qualification is still pending.
 
 ## Repository structure

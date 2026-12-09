@@ -63,6 +63,7 @@ class PreflightTests(unittest.TestCase):
             check(self.root)
 
     def test_missing_settings_file(self):
+        (self.root / "mod" / "settings.schema.json").unlink(missing_ok=True)
         self.change("mod/manifest.json", lambda data: data.update(
             capabilities=["ui.layout.tabs", "settings.local"], settingsSchema="settings.schema.json"))
         with self.assertRaises(ValueError):
@@ -206,7 +207,7 @@ class PreflightTests(unittest.TestCase):
         record = preview_metadata(self.root, bundle)
         self.assertEqual(record["kind"], "unsigned-developer-preview")
         self.assertEqual(record["manifest"]["id"], "github.repository.r1477317975")
-        self.assertEqual(record["manifest"]["version"], "0.1.1")
+        self.assertEqual(record["manifest"]["version"], "0.1.2")
         self.assertEqual(record["listing"]["repository"], "Beelzebub2/stack-tabs")
         self.assertEqual(record["listing"]["authors"][0]["name"], "Beelzebub2")
         self.assertEqual(record["artifact"]["sha256"], hashlib.sha256(bundle.read_bytes()).hexdigest())

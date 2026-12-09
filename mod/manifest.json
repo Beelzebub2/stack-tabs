@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "github.repository.r1477317975",
   "name": "Stack Tabs SDK Reference",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "sdk": ">=0.1.0 <0.2.0",
   "entry": {
     "kind": "declarative",
@@ -11,8 +11,10 @@
   "capabilities": [
     "ui.layout.tabs",
     "ui.layout.rows",
-    "ui.tab-groups"
+    "ui.tab-groups",
+    "settings.local"
   ],
+  "settingsSchema": "settings.schema.json",
   "slots": [
     {
       "id": "tab-strip",
