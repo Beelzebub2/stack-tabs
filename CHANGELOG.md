@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- First public Beta release of Stack Tabs (`0.2.0` on Beta channel).
+- Added official Stack Tabs icon (`media/icon.png`).
+- Declared verified Windows Brave compatibility builds (`158.1.100.62` and `159.1.101.63`), including multi-window resize, maximize, and fullscreen tab-strip restoration support in BraveModworks Desktop `v0.3.0-beta.1`.
+- Preserves existing `github.repository.r1477317975` identity and `maxStackedTabs` local setting (2–512 tabs per stack, default 512).
+
 ## Unreleased
 
 - Add `maxStackedTabs` grouped local setting (`settings.local`, `mod/settings.schema.json`, 2–512 tabs per stack, default 512) bound to `tabGroupPolicy.maxMembersSetting` in package version `0.1.2`.

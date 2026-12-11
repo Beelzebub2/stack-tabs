@@ -97,7 +97,7 @@ class PreflightTests(unittest.TestCase):
             {"name": "Second author", "role": "contributor"}))
         listing, files = load_listing(self.root)
         self.assertEqual(len(listing["authors"]), 2)
-        self.assertEqual({file["path"] for file in files}, {"README.md", "CHANGELOG.md"})
+        self.assertEqual({file["path"] for file in files}, {"README.md", "CHANGELOG.md", "media/icon.png"})
         self.assertTrue(all(len(file["sha256"]) == 64 for file in files))
 
     def test_required_author(self):
@@ -207,7 +207,7 @@ class PreflightTests(unittest.TestCase):
         record = preview_metadata(self.root, bundle)
         self.assertEqual(record["kind"], "unsigned-developer-preview")
         self.assertEqual(record["manifest"]["id"], "github.repository.r1477317975")
-        self.assertEqual(record["manifest"]["version"], "0.1.2")
+        self.assertEqual(record["manifest"]["version"], "0.2.0")
         self.assertEqual(record["listing"]["repository"], "Beelzebub2/stack-tabs")
         self.assertEqual(record["listing"]["authors"][0]["name"], "Beelzebub2")
         self.assertEqual(record["artifact"]["sha256"], hashlib.sha256(bundle.read_bytes()).hexdigest())

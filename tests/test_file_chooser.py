@@ -20,6 +20,9 @@ class FileChooserTests(unittest.TestCase):
             shutil.copytree(ROOT / name, self.root / name)
         for name in ("listing.json", "README.md", "CHANGELOG.md"):
             shutil.copyfile(ROOT / name, self.root / name)
+        listing = json.loads((self.root / "listing.json").read_text(encoding="utf-8"))
+        listing["compatibility"]["testedBraveBuilds"] = []
+        self.write("listing.json", listing)
         (self.root / "tests").mkdir()
         (self.root / "mod" / "layout.json").unlink()
         (self.root / "mod" / "settings.schema.json").unlink(missing_ok=True)

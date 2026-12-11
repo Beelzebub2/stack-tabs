@@ -7,8 +7,8 @@
       "github": "Beelzebub2"
     }
   ],
-  "summary": "Declarative tab rows and tab group interactions for the SDK.",
-  "description": "Defines active-group rows, drag-to-stack and member movement, compact inactive groups, last-active-tab restoration, representative badges, and a configurable maximum stacked tabs limit (2-512). The unsigned reference requires a compatible host that grants the layout, group, and local settings capabilities. Live browser qualification is pending.",
+  "summary": "Multi-row stacked tabs, drag-to-stack groups, compact inactive stacks, and configurable stack size.",
+  "description": "Organizes browser tabs into multi-row tab stacks where the active tab group expands onto a second row. Supports drag-to-stack, group member movement and reorder animations, compact inactive groups, last-active-tab restoration, representative stack badges, multi-window resize/fullscreen reflow, and a configurable maximum stacked tabs limit (2-512) via local settings.",
   "category": "tabs",
   "tags": [
     "tabs",
@@ -22,8 +22,15 @@
     "platforms": [
       "windows-x64"
     ],
-    "testedBraveBuilds": []
+    "testedBraveBuilds": [
+      "158.1.100.62",
+      "159.1.101.63"
+    ]
   },
   "dataUse": "Stores local mod settings (maximum tabs per stack) on this device via settings.local. No personal information, browsing data, or network access is requested.",
+  "icon": {
+    "path": "media/icon.png",
+    "alt": "Stack Tabs logo"
+  },
   "screenshots": []
 }
